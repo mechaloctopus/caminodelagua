@@ -96,7 +96,7 @@ theme toggle, mobile menu, slideshow/lightbox, form validation. Everything is re
 
 ### Deployment
 1. **Settings → Pages → Build and deployment → Source: GitHub Actions.**
-2. Merge to `main`. `.github/workflows/deploy.yml` builds, checks and publishes.
+2. Push to the default branch (Settings → General). `.github/workflows/deploy.yml` builds every push and deploys only from the default branch, because the `github-pages` environment only accepts that branch. Switching the default to `main` later needs no code change.
 3. Once a custom domain is chosen, set `siteUrl` in `content/site.json` (enables canonical/hreflang URLs,
    Open Graph image, `sitemap.xml`, `robots.txt`) and configure the domain in Pages settings.
 
