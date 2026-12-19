@@ -1,0 +1,4 @@
+{
+  "_readme": "Add a nation, community or organisation only after it has confirmed the alliance and approved how it is named. Set both confirmed and publish to true. region: norte | centro | sur. Example entry is kept in docs/content-guidelines.md.",
+  "alliances": []
+}

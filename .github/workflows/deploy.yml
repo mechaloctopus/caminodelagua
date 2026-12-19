@@ -1,0 +1,57 @@
+# Builds the static site and publishes it to GitHub Pages.
+# Runs on every push to main, every three hours (to pick up Google Calendar
+# changes) and on demand. Requires: Settings → Pages → Source: "GitHub Actions".
+# Optional secret GOOGLE_CALENDAR_ICS_URL: the calendar's "Secret address in iCal format".
+name: Build and deploy
+
+on:
+  push:
+    branches: [main]
+  schedule:
+    - cron: "17 */3 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: Restore processed photos
+        uses: actions/cache@v4
+        with:
+          path: .cache/albums
+          key: albums-${{ hashFiles('media/albums/**') }}
+          restore-keys: albums-
+      - name: Sync public events from Google Calendar
+        env:
+          GOOGLE_CALENDAR_ICS_URL: ${{ secrets.GOOGLE_CALENDAR_ICS_URL }}
+        run: node tools/fetch-calendar.mjs
+      - run: node tools/build.mjs
+      - run: node tools/check.mjs
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

@@ -1,0 +1,18 @@
+{
+  "draft": true,
+  "title": { "es": "Álbum de muestra", "en": "Sample album" },
+  "date": "2026-11-21",
+  "place": { "es": "Lugar del encuentro", "en": "Place of the gathering" },
+  "description": {
+    "es": "Imágenes de prueba para revisar el diseño. Este álbum es un borrador y nunca se publica.",
+    "en": "Test images for reviewing the design. This album is a draft and is never published."
+  },
+  "cover": "muestra-01.jpg",
+  "captions": {
+    "muestra-01.jpg": { "es": "Pie de foto de ejemplo, escrito y aprobado por la comunidad.", "en": "Example caption, written and approved by the community." }
+  },
+  "alt": {
+    "muestra-01.jpg": { "es": "Composición abstracta de prueba en tonos de barro y agua.", "en": "Abstract test composition in clay and water tones." }
+  },
+  "credit": "Nombre de quien fotografió"
+}

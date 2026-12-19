@@ -1,0 +1,164 @@
+/* ==========================================================================
+   Camino del Agua — design tokens
+   Palette: lime plaster (cal), adobe, red clay (barro), ochre, cantera stone,
+   agave and deep river water. Proposed tokens, not official brand colours.
+   ========================================================================== */
+
+:root {
+  /* Raw palette ------------------------------------------------------------ */
+  --cal: #f5efe4;          /* lime-washed wall: primary background */
+  --arena: #ede3d3;        /* sand: secondary surfaces */
+  --adobe-light: #e6d5bf;  /* sun-dried adobe */
+  --cantera: #d9c3a8;      /* pink-grey volcanic stone */
+  --adobe: #d2a885;        /* adobe brick */
+  --barro: #b8694b;        /* red clay */
+  --barro-deep: #94452d;   /* fired clay: accent text on light grounds */
+  --grana: #7a2e2a;        /* cochineal red, used sparingly */
+  --ocre: #c89a52;         /* ochre */
+  --maiz: #e2c48c;         /* dried maize */
+  --agave: #8e9c7d;        /* agave / sage */
+  --neblina: #dce4dd;      /* river mist */
+  --agua: #2f5d62;         /* deep river water: links, actions */
+  --agua-deep: #22474b;
+  --anil: #34495e;         /* indigo */
+  --tinta: #2b2620;        /* warm earth ink: body text */
+  --tinta-suave: #5c5348;  /* secondary text */
+  --linea: #d6c8b2;        /* fine dividers */
+
+  /* Semantic: light (default) --------------------------------------------- */
+  --bg: var(--cal);
+  --bg-alt: var(--arena);
+  --bg-deep: var(--adobe-light);
+  --bg-water: var(--neblina);
+  --bg-night: #1f2a2a;     /* sparing cinematic sections */
+  --text: var(--tinta);
+  --text-muted: var(--tinta-suave);
+  --text-on-night: #efe8dc;
+  --accent: var(--barro-deep);
+  --link: var(--agua);
+  --link-hover: var(--agua-deep);
+  --line: var(--linea);
+  --line-strong: #b9a78d;
+  --focus: #1d5c63;
+  --selection: #e8cfae;
+  --scrim: rgb(22 18 15 / 0.92);
+
+  /* Artwork (inline SVG reads these, so drawings follow the theme) */
+  --art-sun: #d9ae63;
+  --art-sun-ring: #c89a52;
+  --art-far: #e4d1b8;
+  --art-mid: #d6b08f;
+  --art-near: #c2805f;
+  --art-front: #9a5238;
+  --art-water: #2f5d62;
+  --art-water-soft: #6f8f8c;
+  --art-bird: #3b332b;
+
+  /* Typography ------------------------------------------------------------- */
+  --font-serif: "Cormorant Garamond", "Cormorant", "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+  --font-sans: "Source Sans 3", "Source Sans Pro", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+
+  --fs-meta: clamp(0.8125rem, 0.78rem + 0.15vw, 0.9375rem);   /* 13–15px */
+  --fs-small: clamp(0.9375rem, 0.9rem + 0.15vw, 1rem);
+  --fs-body: clamp(1.0625rem, 1.02rem + 0.2vw, 1.1875rem);     /* 17–19px */
+  --fs-lead: clamp(1.1875rem, 1.1rem + 0.45vw, 1.4375rem);
+  --fs-h4: clamp(1.25rem, 1.15rem + 0.45vw, 1.5rem);
+  --fs-h3: clamp(1.5rem, 1.3rem + 0.9vw, 2.125rem);
+  --fs-h2: clamp(1.875rem, 1.5rem + 1.6vw, 3rem);              /* 30–48px */
+  --fs-h1: clamp(2.5rem, 1.8rem + 3.2vw, 4.75rem);             /* 40–76px */
+  --fs-display: clamp(2.125rem, 1.5rem + 2.8vw, 4rem);
+
+  --lh-body: 1.68;
+  --lh-tight: 1.08;
+  --measure: 64ch;
+  --measure-narrow: 52ch;
+
+  /* Space ------------------------------------------------------------------ */
+  --space-3xs: 0.25rem;
+  --space-2xs: 0.5rem;
+  --space-xs: 0.75rem;
+  --space-s: 1rem;
+  --space-m: 1.5rem;
+  --space-l: 2.25rem;
+  --space-xl: clamp(2.5rem, 2rem + 2vw, 4rem);
+  --space-2xl: clamp(3rem, 2rem + 4vw, 6rem);
+  --section: clamp(3rem, 1.8rem + 5vw, 7.5rem);                /* 48–120px */
+  --gutter: clamp(1.25rem, 0.4rem + 3.6vw, 5rem);              /* 20–80px */
+  --container: 75rem;                                          /* 1200px */
+  --container-wide: 90rem;
+
+  /* Shape & motion ----------------------------------------------------------- */
+  --radius: 3px;
+  --radius-m: 6px;
+  --rule: 1px solid var(--line);
+  --ease: cubic-bezier(0.22, 0.61, 0.36, 1);
+  --ease-water: cubic-bezier(0.37, 0, 0.18, 1);
+  --t-fast: 180ms;
+  --t: 300ms;
+  --t-slow: 700ms;
+  --header-h: 4.5rem;
+
+  color-scheme: light;
+}
+
+/* Dark: night beside the river --------------------------------------------- */
+:root[data-theme="dark"] {
+  --bg: #161412;
+  --bg-alt: #1d1a17;
+  --bg-deep: #24201c;
+  --bg-water: #18201f;
+  --bg-night: #0f1514;
+  --text: #ede5d8;
+  --text-muted: #b5aa99;
+  --accent: #e3a587;
+  --link: #9fcdc7;
+  --link-hover: #c4e3de;
+  --line: #3a332c;
+  --line-strong: #5a5045;
+  --focus: #b5e0da;
+  --selection: #5b3a2c;
+  --scrim: rgb(8 7 6 / 0.95);
+
+  --art-sun: #ece2cc;
+  --art-sun-ring: #a99c84;
+  --art-far: #3a332c;
+  --art-mid: #2f2924;
+  --art-near: #26211d;
+  --art-front: #1c1815;
+  --art-water: #8fbdb8;
+  --art-water-soft: #5d7d7a;
+  --art-bird: #d8cdbb;
+
+  color-scheme: dark;
+}
+
+/* Follow the system when the visitor has not chosen. theme-init.js sets
+   data-theme early; this block covers the no-JavaScript case. */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme]) {
+    --bg: #161412;
+    --bg-alt: #1d1a17;
+    --bg-deep: #24201c;
+    --bg-water: #18201f;
+    --bg-night: #0f1514;
+    --text: #ede5d8;
+    --text-muted: #b5aa99;
+    --accent: #e3a587;
+    --link: #9fcdc7;
+    --link-hover: #c4e3de;
+    --line: #3a332c;
+    --line-strong: #5a5045;
+    --focus: #b5e0da;
+    --selection: #5b3a2c;
+    --art-sun: #ece2cc;
+    --art-sun-ring: #a99c84;
+    --art-far: #3a332c;
+    --art-mid: #2f2924;
+    --art-near: #26211d;
+    --art-front: #1c1815;
+    --art-water: #8fbdb8;
+    --art-water-soft: #5d7d7a;
+    --art-bird: #d8cdbb;
+    color-scheme: dark;
+  }
+}

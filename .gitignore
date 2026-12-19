@@ -1,0 +1,7 @@
+node_modules/
+_site/
+.cache/
+.DS_Store
+*.log
+# Never commit private material (consent records, restricted media, founder drafts)
+private/

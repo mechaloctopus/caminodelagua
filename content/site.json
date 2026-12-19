@@ -1,0 +1,22 @@
+{
+  "name": "Camino del Agua A.C.",
+  "shortName": "Camino del Agua",
+  "siteUrl": "",
+  "basePath": "/caminodelagua/",
+  "timezone": "America/Mexico_City",
+  "contact": {
+    "endpoint": "",
+    "honeypotField": "_gotcha",
+    "email": "",
+    "emailVerified": false,
+    "phone": {
+      "display": "888 8888 888",
+      "international": "",
+      "verified": false
+    }
+  },
+  "calendar": {
+    "subscribeUrl": ""
+  },
+  "social": []
+}

@@ -1,0 +1,96 @@
+{
+  "_readme": "status: proposed | in-development | active | completed | archived. Change a status only when the founder confirms it. Text here is a distillation of the founder's brief and needs her approval before launch.",
+  "projects": [
+    {
+      "id": "pueblos-del-agua",
+      "motif": "ripples",
+      "flagship": true,
+      "status": "in-development",
+      "title": { "es": "Pueblos del Agua", "en": "Peoples of the Water" },
+      "kind": { "es": "Documental", "en": "Documentary" },
+      "purpose": {
+        "es": "Un documental sobre la relación entre el agua, la cultura y el territorio, contado desde las voces de las comunidades que la cuidan.",
+        "en": "A documentary about the bond between water, culture and territory, told through the voices of the communities who care for it."
+      },
+      "objectives": {
+        "es": ["Escuchar y registrar, con consentimiento, cómo cada comunidad comprende y cuida el agua.", "Mostrar el vínculo entre lengua, memoria, territorio y agua.", "Devolver el material a las comunidades y respetar lo que decidan compartir."],
+        "en": ["To listen to and record, with consent, how each community understands and cares for water.", "To show the bond between language, memory, territory and water.", "To return the material to communities and respect what they choose to share."]
+      }
+    },
+    {
+      "id": "nakawe",
+      "motif": "threads",
+      "status": "proposed",
+      "title": { "es": "Nakawé", "en": "Nakawé" },
+      "kind": { "es": "Mujeres, lengua y memoria", "en": "Women, language and memory" },
+      "purpose": {
+        "es": "Una iniciativa propuesta para acompañar a mujeres en el cuidado de su lengua y su memoria, concebida inicialmente junto a mujeres wixárika.",
+        "en": "A proposed initiative to accompany women in caring for their language and memory, first envisioned with Wixárika women."
+      },
+      "objectives": {
+        "es": ["Crear espacios donde las mujeres definan qué conocimiento guardar y cómo transmitirlo.", "Fortalecer el uso de la lengua propia entre generaciones."],
+        "en": ["To create spaces where women decide which knowledge to keep and how to pass it on.", "To strengthen the use of their own language across generations."]
+      }
+    },
+    {
+      "id": "circulos-de-la-palabra",
+      "motif": "circle",
+      "status": "proposed",
+      "title": { "es": "Círculos de la Palabra", "en": "Circles of the Word" },
+      "kind": { "es": "Escucha intercultural", "en": "Intercultural listening" },
+      "purpose": {
+        "es": "Encuentros de escucha entre culturas, donde la conversación es el primer paso para que nazcan proyectos compartidos.",
+        "en": "Listening gatherings between cultures, where conversation is the first step toward shared projects."
+      },
+      "objectives": {
+        "es": ["Abrir espacios de diálogo horizontal.", "Identificar, junto con las comunidades, las prioridades que guiarán nuevos proyectos."],
+        "en": ["To open spaces for dialogue among equals.", "To identify, with communities, the priorities that will guide new projects."]
+      }
+    },
+    {
+      "id": "memoria-viva",
+      "motif": "spiral",
+      "status": "proposed",
+      "title": { "es": "Memoria Viva", "en": "Living Memory" },
+      "kind": { "es": "Documentación cultural", "en": "Cultural documentation" },
+      "purpose": {
+        "es": "Documentación y resguardo de la memoria cultural, siempre con autorización. Lo que se hace público lo decide la comunidad.",
+        "en": "Documenting and safeguarding cultural memory, always with authorisation. Communities decide what becomes public."
+      },
+      "objectives": {
+        "es": ["Registrar testimonios, cantos y saberes con consentimiento informado.", "Resguardar archivos de acceso restringido fuera de espacios públicos."],
+        "en": ["To record testimony, song and knowledge with informed consent.", "To keep restricted archives outside public spaces."]
+      }
+    },
+    {
+      "id": "agua-y-territorio",
+      "motif": "contours",
+      "status": "proposed",
+      "title": { "es": "Agua y Territorio", "en": "Water & Territory" },
+      "kind": { "es": "Cuidado del territorio", "en": "Care of the land" },
+      "purpose": {
+        "es": "Conciencia ambiental, defensa del territorio y conservación guiada por las propias comunidades.",
+        "en": "Environmental awareness, protection of territory and conservation led by communities themselves."
+      },
+      "objectives": {
+        "es": ["Acompañar iniciativas comunitarias de cuidado del agua.", "Compartir el conocimiento ecológico local, cuando así se decida."],
+        "en": ["To support community-led water care.", "To share local ecological knowledge, when communities so decide."]
+      }
+    },
+    {
+      "id": "educacion-intercultural",
+      "motif": "weave",
+      "status": "proposed",
+      "title": { "es": "Educación Intercultural", "en": "Intercultural Education" },
+      "kind": { "es": "Talleres y colaboraciones", "en": "Workshops and collaborations" },
+      "purpose": {
+        "es": "Talleres, seminarios y colaboraciones que unen saberes ancestrales y herramientas contemporáneas.",
+        "en": "Workshops, seminars and collaborations that bring together ancestral knowledge and contemporary tools."
+      },
+      "objectives": {
+        "es": ["Diseñar contenidos junto con educadores y portadores de conocimiento.", "Ofrecer herramientas útiles que las comunidades soliciten."],
+        "en": ["To design content with educators and knowledge holders.", "To offer practical tools that communities request."]
+      }
+    }
+  ]
+}

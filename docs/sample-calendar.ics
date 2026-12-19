@@ -1,0 +1,50 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Google Inc//Google Calendar 70.9054//EN
+X-WR-TIMEZONE:America/Mexico_City
+BEGIN:VEVENT
+DTSTART;TZID=America/Mexico_City:20270117T100000
+DTEND;TZID=America/Mexico_City:20270117T133000
+UID:abc1@google.com
+SUMMARY:Círculo de la Palabra: el agua y la memoria | Circle of the Word: water and memory
+DESCRIPTION:Un encuentro abierto para escuchar y conversar.<br>Entrada libre.\n[EN]\nAn open gathering to listen and talk.<br>Free entry.\nregistro: https://example.org/registro
+LOCATION:Casa de Cultura\, San Cristóbal de las Casas\, Chiapas
+CLASS:PUBLIC
+END:VEVENT
+BEGIN:VEVENT
+DTSTART;VALUE=DATE:20270206
+DTEND;VALUE=DATE:20270208
+UID:abc2@google.com
+SUMMARY:Taller de lengua y escritura | Language and writing workshop
+LOCATION:https://meet.example.org/xyz
+END:VEVENT
+BEGIN:VEVENT
+DTSTART;TZID=America/Mexico_City:20270110T180000
+DTEND;TZID=America/Mexico_City:20270110T200000
+RRULE:FREQ=WEEKLY;COUNT=3;BYDAY=SU
+UID:abc3@google.com
+SUMMARY:Ceremonia privada #privado
+END:VEVENT
+BEGIN:VEVENT
+DTSTART;TZID=America/Mexico_City:20270301T170000
+DTEND;TZID=America/Mexico_City:20270301T190000
+RRULE:FREQ=MONTHLY;COUNT=2;BYDAY=1MO
+UID:abc4@google.com
+SUMMARY:Conversatorio mensual | Monthly conversation
+END:VEVENT
+BEGIN:VEVENT
+DTSTART:20261121T160000Z
+DTEND:20261121T200000Z
+UID:abc5@google.com
+SUMMARY:Encuentro de otoño | Autumn gathering
+DESCRIPTION:album: muestra
+LOCATION:Oaxaca\, México
+END:VEVENT
+BEGIN:VEVENT
+DTSTART:20261201T160000Z
+DTEND:20261201T200000Z
+UID:abc6@google.com
+CLASS:PRIVATE
+SUMMARY:Reunión interna
+END:VEVENT
+END:VCALENDAR
