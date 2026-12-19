@@ -61,6 +61,8 @@
 .album-desc { margin-top: var(--space-m); color: var(--text-muted); }
 .grid-title { font-size: var(--fs-h3); margin-bottom: var(--space-l); }
 .photo-credit { margin-top: var(--space-m); }
+.album-actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-s) var(--space-l); margin-top: var(--space-l); }
+.album-header { padding-bottom: var(--space-l); }
 .album-pager {
   display: grid;
   grid-template-columns: 1fr 1fr;

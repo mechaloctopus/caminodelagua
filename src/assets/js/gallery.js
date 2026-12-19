@@ -131,13 +131,60 @@ export function initGallery() {
     });
   };
 
-  const open = (i, from) => {
+  /* Full screen (where the browser supports it) */
+  const fsBtn = dlg.querySelector("[data-lb-fs]");
+  const canFS = Boolean(dlg.requestFullscreen);
+  const isFS = () => document.fullscreenElement === dlg;
+  fsBtn.hidden = !canFS;
+  const enterFS = () => { if (canFS && !isFS()) dlg.requestFullscreen().catch(() => {}); };
+  const exitFS = () => { if (isFS()) document.exitFullscreen().catch(() => {}); };
+  document.addEventListener("fullscreenchange", () => {
+    dlg.classList.toggle("is-fullscreen", isFS());
+    fsBtn.setAttribute("aria-pressed", String(isFS()));
+  });
+  fsBtn.addEventListener("click", () => (isFS() ? exitFS() : enterFS()));
+
+  /* Play / pause — only ever started by the visitor */
+  const playBtn = dlg.querySelector("[data-lb-play]");
+  const labelPlay = playBtn.getAttribute("aria-label");
+  const labelPause = document.documentElement.lang === "es" ? "Pausar presentación" : "Pause slideshow";
+  let timer = 0;
+  const stop = () => {
+    clearInterval(timer); timer = 0;
+    dlg.classList.remove("is-playing", "is-idle");
+    playBtn.setAttribute("aria-pressed", "false");
+    playBtn.setAttribute("aria-label", labelPlay);
+  };
+  const play = () => {
+    stop();
+    timer = setInterval(() => render(lbIndex + 1), 5500);
+    dlg.classList.add("is-playing");
+    playBtn.setAttribute("aria-pressed", "true");
+    playBtn.setAttribute("aria-label", labelPause);
+    idleSoon();
+  };
+  playBtn.addEventListener("click", () => (timer ? stop() : play()));
+
+  /* While playing, let the photograph have the whole screen */
+  let idle = 0;
+  const idleSoon = () => {
+    clearTimeout(idle);
+    dlg.classList.remove("is-idle");
+    if (timer) idle = setTimeout(() => dlg.classList.add("is-idle"), 2500);
+  };
+  dlg.addEventListener("pointermove", idleSoon);
+  dlg.addEventListener("keydown", idleSoon);
+
+  const open = (i, from, { present = false } = {}) => {
     opener = from || document.activeElement;
     render(i);
     dlg.showModal();
     document.body.style.overflow = "hidden";
+    if (present) { enterFS(); play(); }
   };
   dlg.addEventListener("close", () => {
+    stop();
+    exitFS();
     document.body.style.overflow = "";
     goTo(lbIndex);
     opener?.focus();
@@ -145,12 +192,18 @@ export function initGallery() {
 
   document.querySelectorAll("[data-open]").forEach((b) => b.addEventListener("click", () => open(+b.dataset.open, b)));
   show.querySelector("[data-open-current]").addEventListener("click", (e) => open(current, e.currentTarget));
+  const presentBtn = document.querySelector("[data-present]");
+  if (presentBtn) {
+    document.querySelector("[data-album-actions]").hidden = false;
+    presentBtn.addEventListener("click", (e) => open(0, e.currentTarget, { present: true }));
+  }
   dlg.querySelector("[data-lb-close]").addEventListener("click", () => dlg.close());
-  lbPrev.addEventListener("click", () => render(lbIndex - 1));
-  lbNext.addEventListener("click", () => render(lbIndex + 1));
+  lbPrev.addEventListener("click", () => { stop(); render(lbIndex - 1); });
+  lbNext.addEventListener("click", () => { stop(); render(lbIndex + 1); });
   dlg.addEventListener("keydown", (e) => {
-    if (e.key === "ArrowRight") { e.preventDefault(); render(lbIndex + 1); }
-    if (e.key === "ArrowLeft") { e.preventDefault(); render(lbIndex - 1); }
+    if (e.key === "ArrowRight") { e.preventDefault(); stop(); render(lbIndex + 1); }
+    if (e.key === "ArrowLeft") { e.preventDefault(); stop(); render(lbIndex - 1); }
+    if (e.key === " " && e.target === dlg) { e.preventDefault(); timer ? stop() : play(); }
   });
   stage.addEventListener("click", (e) => { if (e.target === stage) dlg.close(); });
 
@@ -160,7 +213,7 @@ export function initGallery() {
   stage.addEventListener("touchend", (e) => {
     if (sx === null) return;
     const dx = e.changedTouches[0].clientX - sx;
-    if (Math.abs(dx) > 40) render(lbIndex + (dx < 0 ? 1 : -1));
+    if (Math.abs(dx) > 40) { stop(); render(lbIndex + (dx < 0 ? 1 : -1)); }
     sx = null;
   });
 }

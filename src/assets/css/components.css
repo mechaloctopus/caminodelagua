@@ -260,6 +260,7 @@
   text-decoration: none;
   transition: background-color var(--t-fast) var(--ease), color var(--t-fast) var(--ease), border-color var(--t-fast);
 }
+.button svg { width: 1rem; height: 1rem; flex: none; }
 .button:hover { background: var(--link-hover); border-color: var(--link-hover); color: var(--bg); }
 .button--quiet { background: transparent; color: var(--link); }
 .button--quiet:hover { background: var(--link); color: var(--bg); }
@@ -627,8 +628,12 @@ details.disclosure summary:hover { color: var(--link); }
 .album-card .meta { display: flex; gap: 1rem; flex-wrap: wrap; }
 
 /* Slideshow ----------------------------------------------------------------------------------------------------------- */
-.slideshow { position: relative; }
-.slides {
+.slideshow {
+  position: relative;
+  /* Slides fill the screen below the header, leaving room for the controls */
+  --slide-h: clamp(18rem, calc(100svh - var(--header-h) - 7rem), 64rem);
+}
+.slideshow .slides {
   display: flex;
   gap: clamp(0.75rem, 0.5rem + 1vw, 1.5rem);
   overflow-x: auto;
@@ -653,7 +658,7 @@ details.disclosure summary:hover { color: var(--link); }
 .slide-frame {
   position: relative;
   display: block;
-  height: clamp(16rem, 62vh, 44rem);
+  height: var(--slide-h);
   max-width: calc(100vw - 2 * var(--gutter));
   border-radius: var(--radius);
   overflow: hidden;
@@ -678,7 +683,7 @@ details.disclosure summary:hover { color: var(--link); }
 }
 .js .slide-frame {
   height: auto;
-  width: min(calc(100vw - 2 * var(--gutter)), calc(clamp(16rem, 62vh, 44rem) * var(--r, 1.5)));
+  width: min(calc(100vw - 2 * var(--gutter)), calc(var(--slide-h) * var(--r, 1.5)));
   aspect-ratio: var(--r, 1.5);
 }
 .js .slide-frame img { width: 100%; height: 100%; }
@@ -759,7 +764,7 @@ details.disclosure summary:hover { color: var(--link); }
   margin: 0;
   padding: 0;
   border: 0;
-  background: rgb(18 15 13 / 0.985);
+  background: #12100e;
   color: #efe8dc;
 }
 .lightbox::backdrop { background: transparent; }
@@ -769,23 +774,30 @@ details.disclosure summary:hover { color: var(--link); }
   align-items: center;
   justify-content: space-between;
   gap: var(--space-m);
-  padding: var(--space-s) var(--gutter);
+  padding: var(--space-xs) clamp(0.75rem, 2vw, 1.5rem);
+  transition: opacity var(--t-slow) var(--ease);
 }
+.lightbox-tools { display: flex; gap: var(--space-xs); }
+.lightbox.is-idle .lightbox-top,
+.lightbox.is-idle .lightbox-bottom { opacity: 0; }
+.lightbox.is-idle { cursor: none; }
+.lightbox .play-btn .icon-pause, .lightbox.is-playing .play-btn .icon-play { display: none; }
+.lightbox.is-playing .play-btn .icon-pause { display: block; }
+.lightbox .fs-btn .icon-shrink, .lightbox.is-fullscreen .fs-btn .icon-expand { display: none; }
+.lightbox.is-fullscreen .fs-btn .icon-shrink { display: block; }
 .lightbox .slide-counter { color: #efe8dc; }
 .lightbox .slide-counter .total { color: #a99f90; }
 .lightbox-stage {
-  display: grid;
-  place-items: center;
+  position: relative;
   min-height: 0;
-  padding-inline: var(--gutter);
+  overflow: hidden;
 }
 .lightbox-stage img {
-  max-width: 100%;
-  max-height: 100%;
-  width: auto;
-  height: auto;
+  position: absolute;
+  inset: 0 clamp(0.25rem, 1vw, 1rem);
+  width: calc(100% - 2 * clamp(0.25rem, 1vw, 1rem));
+  height: 100%;
   object-fit: contain;
-  border-radius: 2px;
   animation: fadein var(--t-slow) var(--ease);
 }
 .lightbox-caption { font-size: var(--fs-small); color: #cfc5b5; max-width: 60ch; }

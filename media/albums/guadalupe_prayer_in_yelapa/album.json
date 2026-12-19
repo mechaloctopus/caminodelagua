@@ -1,0 +1,47 @@
+{
+  "title": { "es": "Oración de Guadalupe en Yelapa", "en": "Guadalupe Prayer in Yelapa" },
+  "date": "2026-12",
+  "place": { "es": "Yelapa, Jalisco", "en": "Yelapa, Jalisco" },
+  "description": {
+    "es": "Un encuentro de oración en Yelapa, con fuego, ofrendas de flores, música y palabra compartida.",
+    "en": "A gathering of prayer in Yelapa, with fire, flower offerings, music and shared words."
+  },
+  "credit": "Vicki Venas",
+  "cover": "IMG-20261218-WA0127.jpg",
+  "order": [
+    "IMG-20261218-WA0119.jpg",
+    "IMG-20261218-WA0132.jpg",
+    "IMG-20261218-WA0123.jpg",
+    "IMG-20261218-WA0128.jpg",
+    "IMG-20261218-WA0121.jpg",
+    "IMG-20261218-WA0129.jpg",
+    "IMG-20261218-WA0125.jpg",
+    "IMG-20261218-WA0126.jpg",
+    "IMG-20261218-WA0120.jpg",
+    "IMG-20261218-WA0127.jpg",
+    "IMG-20261218-WA0117.jpg",
+    "IMG-20261218-WA0122.jpg",
+    "IMG-20261218-WA0124.jpg",
+    "IMG-20261218-WA0130.jpg",
+    "IMG-20261218-WA0131.jpg",
+    "IMG-20261218-WA0118.jpg"
+  ],
+  "alt": {
+    "IMG-20261218-WA0119.jpg": { "es": "Una mujer de pie junto a una pila de leña rodeada por un círculo de flores amarillas, blancas y rosas, bajo árboles grandes.", "en": "A woman stands beside a stack of firewood ringed by a circle of yellow, white and pink flowers, beneath tall trees." },
+    "IMG-20261218-WA0132.jpg": { "es": "Vista desde arriba de una ofrenda circular de flores, hojas y leña sobre la tierra.", "en": "Overhead view of a circular offering of flowers, leaves and firewood on the earth." },
+    "IMG-20261218-WA0123.jpg": { "es": "Una persona mayor se inclina ante un altar con telas de colores en un claro rodeado de árboles.", "en": "An elder bows before an altar draped in bright cloth, in a clearing surrounded by trees." },
+    "IMG-20261218-WA0128.jpg": { "es": "Altar en el suelo con una imagen enmarcada, plumas, astas, jícaras, velas y vasijas de barro.", "en": "An altar on the ground with a framed image, feathers, antlers, gourd bowls, candles and clay pots." },
+    "IMG-20261218-WA0121.jpg": { "es": "Un altar con telas de colores en el centro de un amplio claro sombreado por árboles.", "en": "An altar draped in colourful cloth at the centre of a wide clearing shaded by trees." },
+    "IMG-20261218-WA0129.jpg": { "es": "Un gran árbol da sombra al círculo de sillas alrededor del altar.", "en": "A great tree shades the circle of chairs around the altar." },
+    "IMG-20261218-WA0125.jpg": { "es": "Personas sentadas en un amplio círculo bajo las palmas escuchan a quien habla de pie.", "en": "People seated in a wide circle beneath palm trees listen to a standing speaker." },
+    "IMG-20261218-WA0126.jpg": { "es": "El círculo de palabra continúa entre la vegetación, con el altar en primer plano.", "en": "The circle of words continues among the trees, with the altar in the foreground." },
+    "IMG-20261218-WA0120.jpg": { "es": "Hombres mayores sentados con ropa tradicional bordada y sombreros adornados con plumas.", "en": "Elders seated in embroidered traditional clothing and hats adorned with feathers." },
+    "IMG-20261218-WA0127.jpg": { "es": "Dos músicos con ropa bordada y sombreros tradicionales tocan violín y guitarra bajo un árbol.", "en": "Two musicians in embroidered clothing and traditional hats play violin and guitar beneath a tree." },
+    "IMG-20261218-WA0117.jpg": { "es": "Cinco hombres sentados juntos en una banca blanca, algunos con ropa tradicional.", "en": "Five men seated together on a white bench, some in traditional clothing." },
+    "IMG-20261218-WA0122.jpg": { "es": "Mayores con sombreros de plumas sentados en un espacio de muros blancos y curvos.", "en": "Elders in feathered hats seated in a space with curving white walls." },
+    "IMG-20261218-WA0124.jpg": { "es": "Un gran grupo reunido bajo una bóveda blanca de formas orgánicas, con textiles en primer plano.", "en": "A large group gathered beneath an organic white vault, with textiles in the foreground." },
+    "IMG-20261218-WA0130.jpg": { "es": "Decenas de personas sentadas en círculo en una sala blanca y curva, alrededor de velas y flores.", "en": "Dozens of people seated in a circle in a curving white hall, around candles and flowers." },
+    "IMG-20261218-WA0131.jpg": { "es": "Personas de pie bajo los árboles, una de ellas sostiene un bastón largo.", "en": "People standing beneath the trees, one holding a long staff." },
+    "IMG-20261218-WA0118.jpg": { "es": "De noche, un círculo de personas de pie alrededor del fuego.", "en": "At night, a circle of people standing around the fire." }
+  }
+}

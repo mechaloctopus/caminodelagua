@@ -107,8 +107,11 @@ export function albumRoute(a, i, all) {
   <div class="container">
     <p class="kicker"><a href="${c.link("gallery")}">${L("Galería", "Gallery")}</a></p>
     <h1>${esc(pick(a.title, c.lang))}</h1>
-    <p class="meta album-meta">${a.date ? `<span>${esc(fmtAlbumDate(c, a.date))}</span>` : ""}${place ? `<span>${esc(place)}</span>` : ""}<span>${n} ${L("fotografías", "photographs")}</span>${a.draft ? `<span class="provisional">${L("Borrador: no se publica", "Draft: not published")}</span>` : ""}</p>
+    <p class="meta album-meta">${a.date ? `<span>${esc(fmtAlbumDate(c, a.date))}</span>` : ""}${place ? `<span>${esc(place)}</span>` : ""}<span>${n} ${L("fotografías", "photographs")}</span>${a.credit ? `<span>${L("Fotografías", "Photographs")}: ${esc(a.credit)}</span>` : ""}${a.draft ? `<span class="provisional">${L("Borrador: no se publica", "Draft: not published")}</span>` : ""}</p>
     ${desc ? `<div class="prose album-desc">${richText(desc)}</div>` : ""}
+    <div class="album-actions" data-album-actions hidden>
+      <button class="button" type="button" data-present>${icon("play")}<span>${L("Ver presentación en pantalla completa", "Watch full-screen slideshow")}</span></button>
+    </div>
   </div>
 </header>
 
@@ -151,7 +154,11 @@ export function albumRoute(a, i, all) {
 <dialog class="lightbox" data-lightbox aria-label="${esc(pick(a.title, c.lang))}">
   <div class="lightbox-top">
     <p class="slide-counter" data-lb-counter></p>
-    <button class="round-btn" type="button" data-lb-close aria-label="${L("Cerrar", "Close")}">${icon("close")}</button>
+    <div class="lightbox-tools">
+      <button class="round-btn play-btn" type="button" data-lb-play aria-pressed="false" aria-label="${L("Reproducir presentación", "Play slideshow")}">${icon("play")}${icon("pause")}</button>
+      <button class="round-btn fs-btn" type="button" data-lb-fs aria-pressed="false" aria-label="${L("Pantalla completa", "Full screen")}" hidden>${icon("expand")}${icon("shrink")}</button>
+      <button class="round-btn" type="button" data-lb-close aria-label="${L("Cerrar", "Close")}">${icon("close")}</button>
+    </div>
   </div>
   <div class="lightbox-stage" data-lb-stage></div>
   <div class="lightbox-bottom">
