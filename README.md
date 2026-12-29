@@ -140,7 +140,7 @@ form UI with accessible validation, deploy workflow, checks.
 - [ ] Photography — no stock or AI imagery is used. Original illustrations stand in until approved photos arrive.
 - [ ] Contact endpoint, verified email and international phone number.
 - [ ] Full Mexican privacy notice (aviso de privacidad) before collecting any data.
-- [x] `siteUrl` set to the GitHub Pages address (update it if a custom domain is added).
+- [x] Custom domain **caminodelagua.mx** (set in Settings → Pages); `siteUrl` in `content/site.json` matches it.
 - [ ] Manual screen-reader pass and real-device testing.
 
 Fonts: Cormorant Garamond and Source Sans 3, self-hosted under the SIL Open Font License (`src/assets/fonts/`).

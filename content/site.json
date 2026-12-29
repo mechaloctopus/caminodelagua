@@ -1,8 +1,8 @@
 {
   "name": "Camino del Agua A.C.",
   "shortName": "Camino del Agua",
-  "siteUrl": "https://mechaloctopus.github.io/caminodelagua",
-  "basePath": "/caminodelagua/",
+  "siteUrl": "https://caminodelagua.mx",
+  "basePath": "/",
   "timezone": "America/Mexico_City",
   "contact": {
     "endpoint": "",
