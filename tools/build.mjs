@@ -10,7 +10,7 @@ import { ROOT, OUT, readJSON, writeFile, copyDir, rel, esc } from "./lib/util.mj
 import { layout } from "./lib/layout.mjs";
 import { loadAlbums } from "./lib/albums.mjs";
 import { eventToICS } from "./lib/ics.mjs";
-import { emblem } from "./lib/art.mjs";
+import { logoImg } from "./lib/layout.mjs";
 
 import { home } from "../src/pages/home.mjs";
 import { about } from "../src/pages/about.mjs";
@@ -51,24 +51,43 @@ writeFile("assets/css/site.css", css);
 const jsFiles = fs.readdirSync(path.join(A, "js")).map((f) => fs.readFileSync(path.join(A, "js", f), "utf8")).join("");
 const version = crypto.createHash("sha1").update(css + jsFiles).digest("hex").slice(0, 8);
 
-// Brand files generated from the provisional emblem
-const favSvg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><style>.b{fill:#f5efe4}.s{stroke:#2f5d62}@media (prefers-color-scheme:dark){.b{fill:#161412}.s{stroke:#9fcdc7}}</style><circle class="b" cx="32" cy="32" r="31"/><g class="s" fill="none" stroke-linecap="round" stroke-width="4"><circle cx="32" cy="32" r="26"/><path d="M14 27c3-4 6-4 9 0s6 4 9 0 6-4 9 0 6 4 9 0"/><path d="M14 38c3-4 6-4 9 0s6 4 9 0 6-4 9 0 6 4 9 0"/></g></svg>`;
-writeFile("assets/images/brand/favicon.svg", favSvg);
-const emblemSvg = emblem("", "Camino del Agua A.C.").replace("<svg", '<svg xmlns="http://www.w3.org/2000/svg" color="#2f5d62"');
-writeFile("assets/images/brand/emblem-provisional.svg", emblemSvg);
+// Brand files (logo, icons, share images) live in src/assets/images/brand/, made by tools/brand.mjs.
+fs.rmSync(path.join(OUT, "assets/images/brand/source"), { recursive: true, force: true });
+
+// Web app manifests (home-screen icon and name), one per language
+for (const lang of LANGS) {
+  writeFile(`assets/site-${lang}.webmanifest`, JSON.stringify({
+    name: site.name, short_name: site.shortName, lang,
+    description: lang === "es" ? "El agua nos une. Un camino de memoria, conocimiento y culturas vivas." : "Water connects us. A path of memory, knowledge and living cultures.",
+    start_url: lang === "es" ? "../" : "../en/", scope: "../", display: "standalone",
+    background_color: "#f5efe4", theme_color: "#f5efe4",
+    icons: [
+      { src: "images/brand/icon-192.png", sizes: "192x192", type: "image/png" },
+      { src: "images/brand/icon-512.png", sizes: "512x512", type: "image/png" },
+      { src: "images/brand/icon-maskable-512.png", sizes: "512x512", type: "image/png", purpose: "maskable" },
+    ],
+  }, null, 2));
+}
+
+// Share images for albums: the cover photograph with the emblem on its paper
 try {
   const sharp = (await import("sharp")).default;
-  const flat = favSvg.replace(/<style>.*<\/style>/, "").replace('class="b"', 'fill="#f5efe4"').replace('class="s"', 'stroke="#2f5d62"');
-  await sharp(Buffer.from(flat)).resize(32, 32).png().toFile(path.join(OUT, "assets/images/brand/favicon-32.png"));
-  await sharp(Buffer.from(flat)).resize(180, 180).png().toFile(path.join(OUT, "assets/images/brand/apple-touch-icon.png"));
-  const og = `<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630"><rect width="1200" height="630" fill="#f5efe4"/>
-    <g transform="translate(110 215) scale(3.1)" fill="none" stroke="#2f5d62" stroke-linecap="round">${emblem("").replace(/^<svg[^>]*>|<\/svg>$/g, "")}</g>
-    <text x="430" y="300" font-family="Georgia, serif" font-size="74" fill="#2b2620">Camino del Agua</text>
-    <text x="432" y="370" font-family="Georgia, serif" font-size="34" fill="#94452d" font-style="italic">El agua nos une · Water connects us</text>
-    <path d="M0 560 C200 520 400 600 600 560 S1000 520 1200 560 V630 H0Z" fill="#d2a885"/></svg>`;
-  await sharp(Buffer.from(og)).png().toFile(path.join(OUT, "assets/images/brand/og-default.png"));
+  const badge = await sharp(path.join(A, "images/brand/emblem-light.png")).resize({ height: 118 }).toBuffer();
+  const bm = await sharp(badge).metadata();
+  const pad = 18, bw = bm.width + pad * 2, bh = bm.height + pad * 2;
+  const plate = await sharp({ create: { width: bw, height: bh, channels: 4, background: { r: 249, g: 229, b: 205, alpha: 0.94 } } })
+    .composite([{ input: badge, left: pad, top: pad }]).png().toBuffer();
+  for (const a of albums) {
+    const cover = a.cover;
+    const src = path.join(OUT, "assets/albums", a.slug, (cover.sizes.at(-1) || {}).file || cover.fallback);
+    const out = path.join(OUT, "assets/albums", a.slug, "share.jpg");
+    await sharp(src).resize(1200, 630, { fit: "cover", position: "centre" })
+      .composite([{ input: plate, left: 32, top: 32 }])
+      .jpeg({ quality: 84, mozjpeg: true }).toFile(out);
+    a.share = `assets/albums/${a.slug}/share.jpg`;
+  }
 } catch (e) {
-  console.warn("  ! PNG brand files skipped (sharp unavailable):", e.message);
+  console.warn("  ! album share images skipped:", e.message);
 }
 
 // ---- Routes -----------------------------------------------------------------------------
@@ -118,7 +137,7 @@ writeFile("404.html", `<!DOCTYPE html>
 <body class="page-404">
 <main id="main" class="section notfound">
   <div class="container container--narrow">
-    <a class="brand" href="${base}">${emblem("brand-mark")}<span class="brand-name">Camino del Agua<small>A.C.</small></span></a>
+    <a class="brand" href="${base}">${logoImg((p) => `${base}assets/${p}`, "mark", "brand-mark")}<span class="brand-name">Camino del Agua<small>A.C.</small></span></a>
     <h1>Este camino no lleva a ninguna parte.</h1>
     <p class="lead">La página que buscas no existe o cambió de lugar.</p>
     <p><a class="text-link" href="${base}"><span>Volver al inicio</span></a></p>

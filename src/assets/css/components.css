@@ -39,8 +39,15 @@
   min-height: 44px;
 }
 .brand:hover { color: var(--text); }
-.brand-mark { width: 2.4rem; height: 2.4rem; color: var(--link); flex: none; transition: transform var(--t-slow) var(--ease-water); }
-.brand:hover .brand-mark { transform: rotate(-8deg); }
+.brand-mark { height: 3.25rem; width: auto; flex: none; }
+/* The logo comes in an ink version (light theme) and an ivory version (dark theme). */
+:root .logo-dark { display: none; }
+:root[data-theme="dark"] .logo-light { display: none; }
+:root[data-theme="dark"] .logo-dark { display: block; }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme]) .logo-light { display: none; }
+  :root:not([data-theme]) .logo-dark { display: block; }
+}
 .brand-name {
   font-family: var(--font-serif);
   font-size: 1.3rem;
@@ -161,7 +168,7 @@
   .js .header-inner { flex-wrap: nowrap; }
   .brand-name { font-size: 1.15rem; }
   .brand-name small { display: none; }
-  .brand-mark { width: 2.1rem; height: 2.1rem; }
+  .brand-mark { height: 2.6rem; width: auto; }
   .menu-toggle .label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
   .tool-btn, .lang-switch { padding: 0 0.4rem; }
 }
@@ -187,7 +194,9 @@
 @media (min-width: 48rem) {
   .footer-grid { grid-template-columns: 1.4fr repeat(3, 1fr); }
 }
-.footer-brand .brand-mark { width: 3.5rem; height: 3.5rem; margin-bottom: var(--space-s); }
+.section-emblem { display: block; height: clamp(7rem, 5rem + 6vw, 10rem); width: auto; margin: 0 auto var(--space-l); }
+.section-logo { height: clamp(13rem, 10rem + 8vw, 18rem); }
+.footer-emblem { height: 9.5rem; width: auto; margin-bottom: var(--space-m); }
 .footer-brand p {
   font-family: var(--font-serif);
   font-size: 1.35rem;

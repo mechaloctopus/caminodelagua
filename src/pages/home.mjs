@@ -1,6 +1,7 @@
 import { esc, pick } from "../../tools/lib/util.mjs";
 import { heroArt, rippleDivider, waterArt, prophecyArt, continentArt } from "../../tools/lib/art.mjs";
 import { textLink, status, eventItem, albumCard } from "./partials.mjs";
+import { logoImg } from "../../tools/lib/layout.mjs";
 
 export const home = {
   key: "home",
@@ -152,7 +153,7 @@ ${latestAlbum ? `
 
 <section class="section section--tight contact-invite" aria-labelledby="invite-title">
   <div class="container container--narrow">
-    ${rippleDivider()}
+    ${logoImg(c.asset, "emblem", "section-emblem", { eager: false })}
     <h2 id="invite-title" class="serif">${L("Damos la bienvenida al diálogo, la colaboración y las preguntas.", "We welcome dialogue, collaboration and questions.")}</h2>
     ${textLink(c.link("contact"), L("Escríbenos", "Write to us"))}
   </div>

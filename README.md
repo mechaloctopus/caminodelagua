@@ -56,6 +56,17 @@ Add a nation, community or organisation to `content/alliances.json` **only after
 and approved how it is named** (see the example in `docs/content-guidelines.md`). Until then the Alliances page
 explains that names will appear with permission.
 
+### Logo and link previews
+The logo lives at `src/assets/images/brand/source/logo-camino-del-agua.jpg`. To replace it, upload the new file
+with the same name and run `node tools/brand.mjs` (needs `npm install`; Playwright draws the share images).
+It makes the transparent header/footer marks (ink for light mode, ivory for dark mode), favicons, home-screen
+icons and the link-preview images `og-es.jpg` / `og-en.jpg`. Each photo album gets its own preview image
+automatically (its cover photo with the emblem).
+
+Every page carries Open Graph and Twitter tags, so links shared on WhatsApp, Facebook, Instagram DMs,
+iMessage, Telegram, LinkedIn, X and Slack show the image, title and description. Apps cache previews; to refresh
+one after a change, use Facebook's Sharing Debugger (also used by WhatsApp) or add `?v=2` to the link.
+
 ### Projects
 Edit `content/projects.json`. Status values: `proposed`, `in-development`, `active`, `completed`, `archived`.
 
@@ -125,11 +136,11 @@ form UI with accessible validation, deploy workflow, checks.
 - [ ] Nakawé name, description and Wixárika involvement — confirm with the women involved.
 - [ ] Prophecies page — review framing and wording with the founder and relevant community members.
 - [ ] Alliances — add only confirmed, approved names.
-- [ ] Logo — the emblem is a **provisional neutral water-line mark**. Replace once an approved logo exists.
+- [x] Logo — the organisation's logo is in use (header, footer, icons, share images).
 - [ ] Photography — no stock or AI imagery is used. Original illustrations stand in until approved photos arrive.
 - [ ] Contact endpoint, verified email and international phone number.
 - [ ] Full Mexican privacy notice (aviso de privacidad) before collecting any data.
-- [ ] Custom domain → `siteUrl`.
+- [x] `siteUrl` set to the GitHub Pages address (update it if a custom domain is added).
 - [ ] Manual screen-reader pass and real-device testing.
 
 Fonts: Cormorant Garamond and Source Sans 3, self-hosted under the SIL Open Font License (`src/assets/fonts/`).

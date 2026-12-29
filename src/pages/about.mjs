@@ -1,5 +1,6 @@
 import { rippleDivider } from "../../tools/lib/art.mjs";
 import { pageHeader, textLink } from "./partials.mjs";
+import { logoImg } from "../../tools/lib/layout.mjs";
 
 export const about = {
   key: "about",
@@ -93,7 +94,7 @@ ${pageHeader(c, {
 
 <section class="section section--tight" aria-labelledby="org-title">
   <div class="container container--narrow center-block">
-    ${rippleDivider()}
+    ${logoImg(c.asset, "logo", "section-emblem section-logo", { alt: "Camino del Agua A.C.", eager: false })}
     <h2 id="org-title" class="visually-hidden">${L("La organización", "The organisation")}</h2>
     <p class="lead">${L(
       "Camino del Agua es una Asociación Civil (A.C.) mexicana. Publicaremos aquí la información institucional verificada a medida que esté disponible.",

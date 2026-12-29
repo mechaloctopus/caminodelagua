@@ -96,6 +96,9 @@ export function albumRoute(a, i, all) {
       en: pick(a.description, "en").split("\n")[0] || `Photo album: ${a.title.en}.`,
     },
     noindex: a.draft,
+    ogImage: a.share,
+    ogImageAlt: { es: pick(a.cover.alt, "es") || a.title.es, en: pick(a.cover.alt, "en") || a.title.en },
+    shareTitle: { es: `${a.title.es} · Camino del Agua`, en: `${a.title.en} · Camino del Agua` },
     render(c) {
       const L = c.L;
       const prev = all[i - 1], next = all[i + 1];

@@ -1,5 +1,12 @@
 import { esc, rel } from "./util.mjs";
-import { emblem, icon } from "./art.mjs";
+import { icon } from "./art.mjs";
+
+/** The organisation's logo: ink version for light theme, ivory version for dark. */
+export function logoImg(asset, kind, cls, { alt = "", eager = true } = {}) {
+  const size = { mark: [704, 752], emblem: [704, 1018], logo: [1174, 1190] }[kind];
+  const img = (v) => `<img class="${cls} logo-${v}" src="${asset(`images/brand/${kind}-${v}.webp`)}" width="${size[0]}" height="${size[1]}" alt="${v === "light" ? alt : ""}"${v === "dark" ? ' aria-hidden="true"' : ""} decoding="async"${eager ? "" : ' loading="lazy"'}>`;
+  return img("light") + img("dark");
+}
 
 const NAV = ["about", "work", "gatherings", "gallery", "contact"];
 
@@ -71,6 +78,7 @@ export function layout(c, main) {
 ${route.noindex || c.drafts ? '<meta name="robots" content="noindex">\n' : ""}<link rel="icon" href="${c.asset("images/brand/favicon.svg")}" type="image/svg+xml">
 <link rel="icon" href="${c.asset("images/brand/favicon-32.png")}" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="${c.asset("images/brand/apple-touch-icon.png")}">
+<link rel="manifest" href="${c.asset(`site-${lang}.webmanifest`)}">
 <link rel="preload" href="${c.asset("fonts/cormorant-garamond-latin-wght-normal.woff2")}" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="${c.asset("fonts/source-sans-3-latin-wght-normal.woff2")}" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="${c.asset(`css/site.css?v=${c.version}`)}">
@@ -80,21 +88,13 @@ ${site.siteUrl ? `<link rel="canonical" href="${abs(here)}">
 <link rel="alternate" hreflang="${lang}" href="${abs(here)}">
 <link rel="alternate" hreflang="${other}" href="${abs(route.path[other])}">
 <link rel="alternate" hreflang="x-default" href="${abs(route.path.es)}">
-` : ""}<meta property="og:type" content="website">
-<meta property="og:site_name" content="${esc(site.name)}">
-<meta property="og:title" content="${esc(route.title[lang])}">
-<meta property="og:description" content="${esc(desc)}">
-<meta property="og:locale" content="${lang === "es" ? "es_MX" : "en_US"}">
-${site.siteUrl ? `<meta property="og:url" content="${abs(here)}">
-<meta property="og:image" content="${abs(route.ogImage || "assets/images/brand/og-default.png")}">
-<meta name="twitter:card" content="summary_large_image">
-` : ""}</head>
+` : ""}${share(c, { title, desc, abs, here, other })}</head></head>
 <body class="page-${esc(route.key.replace(/[:]/g, "-"))}" data-lang="${lang}">
 <a class="skip-link" href="#main">${ui.skip}</a>
 <header class="site-header" data-header>
   <div class="container container--wide header-inner">
     <a class="brand" href="${c.link("home")}"${route.key === "home" ? ' aria-current="page"' : ""}>
-      ${emblem("brand-mark")}
+      ${logoImg(c.asset, "mark", "brand-mark")}
       <span class="brand-name">Camino del Agua<small>A.C.</small></span>
     </a>
     <nav class="primary-nav" id="primary-nav" aria-label="${ui.primary}" data-nav>
@@ -114,7 +114,7 @@ ${main}
   <div class="container container--wide">
     <div class="footer-grid">
       <div class="footer-brand">
-        ${emblem("brand-mark")}
+        ${logoImg(c.asset, "emblem", "footer-emblem", { eager: false })}
         <p>${ui.tagline}</p>
       </div>
       <nav class="footer-col" aria-labelledby="f-explore-${lang}">
@@ -139,4 +139,39 @@ ${main}
 </body>
 </html>
 `;
+}
+
+/** Link-preview metadata for WhatsApp, Facebook, iMessage, Telegram, LinkedIn, X/Twitter, Slack. */
+function share(c, { title, desc, abs, here, other }) {
+  const { lang, route, site } = c;
+  if (!site.siteUrl) return "";
+  const img = route.ogImage?.[lang] || route.ogImage || `assets/images/brand/og-${lang}.jpg?v=2`;
+  const imgAlt = route.ogImageAlt?.[lang] || (lang === "es" ? "Logotipo de Camino del Agua A.C. con el lema «El agua nos une»." : "Camino del Agua A.C. logo with the words “Water connects us”.");
+  const ogTitle = route.shareTitle?.[lang] || title;
+  const ld = route.key === "home" ? `<script type="application/ld+json">${JSON.stringify({
+    "@context": "https://schema.org", "@type": "Organization", name: site.name, url: abs(""),
+    logo: abs("assets/images/brand/logo-light.png"), image: abs(`assets/images/brand/og-${lang}.jpg`),
+    description: desc,
+  }).replace(/</g, "\\u003c")}</script>\n` : "";
+  return `<meta property="og:type" content="website">
+<meta property="og:site_name" content="${esc(site.name)}">
+<meta property="og:title" content="${esc(ogTitle)}">
+<meta property="og:description" content="${esc(desc)}">
+<meta property="og:url" content="${abs(here)}">
+<meta property="og:locale" content="${lang === "es" ? "es_MX" : "en_US"}">
+<meta property="og:locale:alternate" content="${other === "es" ? "es_MX" : "en_US"}">
+<meta property="og:image" content="${abs(img)}">
+<meta property="og:image:secure_url" content="${abs(img)}">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="${esc(imgAlt)}">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="${esc(ogTitle)}">
+<meta name="twitter:description" content="${esc(desc)}">
+<meta name="twitter:image" content="${abs(img)}">
+<meta name="twitter:image:alt" content="${esc(imgAlt)}">
+<meta name="application-name" content="${esc(site.shortName)}">
+<meta name="apple-mobile-web-app-title" content="${esc(site.shortName)}">
+${ld}`;
 }
