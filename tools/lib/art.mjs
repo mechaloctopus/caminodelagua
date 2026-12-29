@@ -140,35 +140,35 @@ export function prophecyArt() {
   const trails = [];
   for (let i = 0; i < 7; i++) {
     const o = i * 7;
-    trails.push(`<path d="M${-20 + o} ${40 + o * 0.6} C ${120 + o} ${60 + o}, ${150} ${180}, 200 ${250}" opacity="${r1(1 - i * 0.12)}"/>`);
-    trails.push(`<path d="M${420 - o} ${470 - o * 0.6} C ${280 - o} ${440 - o}, ${250} ${320}, 200 ${250}" opacity="${r1(1 - i * 0.12)}"/>`);
+    trails.push(`<path class="trail" d="M${-20 + o} ${40 + o * 0.6} C ${120 + o} ${60 + o}, ${150} ${180}, 200 ${250}" opacity="${r1(1 - i * 0.12)}"/>`);
+    trails.push(`<path class="trail" d="M${420 - o} ${470 - o * 0.6} C ${280 - o} ${440 - o}, ${250} ${320}, 200 ${250}" opacity="${r1(1 - i * 0.12)}"/>`);
   }
   return `<svg class="art" viewBox="0 0 ${W} ${H}" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round">
   <g>${trails.join("")}</g>
-  <circle cx="200" cy="250" r="38" stroke-width="1.2"/>
-  <circle cx="200" cy="250" r="58" opacity=".5"/>
-  <circle cx="200" cy="250" r="84" opacity=".25"/>
+  <circle class="pulse" cx="200" cy="250" r="38" stroke-width="1.2"/>
+  <circle class="pulse" cx="200" cy="250" r="58" stroke-opacity=".5"/>
+  <circle class="pulse" cx="200" cy="250" r="84" stroke-opacity=".25"/>
   <circle cx="200" cy="250" r="5" fill="currentColor" stroke="none"/>
-  <path d="M84 64 c6-5 10-5 14 0 c4-5 8-5 14 0" stroke-width="1.6"/>
-  <path d="M288 432 c6-5 10-5 14 0 c4-5 8-5 14 0" stroke-width="1.6"/>
+  <path class="wing wing--north" d="M84 64 c6-5 10-5 14 0 c4-5 8-5 14 0" stroke-width="1.6"/>
+  <path class="wing wing--south" d="M288 432 c6-5 10-5 14 0 c4-5 8-5 14 0" stroke-width="1.6"/>
 </svg>`;
 }
 
 /** Five suns: concentric cycles, the fifth drawn solid. */
 export function sunsArt() {
-  const rings = [150, 122, 96, 72, 48].map((r, i) => `<circle cx="200" cy="250" r="${r}" ${i === 4 ? 'stroke-width="1.6"' : `opacity="${r1(0.3 + i * 0.12)}" stroke-dasharray="${2 + i} ${6 - i}"`}/>`);
+  const rings = [150, 122, 96, 72, 48].map((r, i) => `<circle class="turn" cx="200" cy="250" r="${r}" ${i === 4 ? 'stroke-width="1.6"' : `opacity="${r1(0.3 + i * 0.12)}" stroke-dasharray="${2 + i} ${6 - i}"`}/>`);
   const rays = Array.from({ length: 20 }, (_, i) => { const a = (i / 20) * Math.PI * 2; return `<path d="M${r1(200 + Math.cos(a) * 160)} ${r1(250 + Math.sin(a) * 160)} L${r1(200 + Math.cos(a) * 176)} ${r1(250 + Math.sin(a) * 176)}" opacity=".5"/>`; }).join("");
-  return `<svg class="art" viewBox="0 0 400 500" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round">${rings.join("")}${rays}<circle cx="200" cy="250" r="16" fill="currentColor" stroke="none" opacity=".85"/></svg>`;
+  return `<svg class="art" viewBox="0 0 400 500" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round">${rings.join("")}<g class="rays">${rays}</g><circle cx="200" cy="250" r="16" fill="currentColor" stroke="none" opacity=".85"/></svg>`;
 }
 
 /** Sun setting into a line of earth, and rising again. */
 export function dawnArt() {
-  const lines = Array.from({ length: 12 }, (_, i) => `<path d="M0 ${300 + i * 16} H400" opacity="${r1(0.9 - i * 0.06)}"/>`).join("");
+  const lines = Array.from({ length: 12 }, (_, i) => `<path d="M0 ${300 + i * 16} H400" stroke-opacity="${r1(0.9 - i * 0.06)}"/>`).join("");
   return `<svg class="art" viewBox="0 0 400 500" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round">
-  <path d="M110 300 A90 90 0 0 1 290 300" stroke-width="1.5"/>
+  <g class="rise"><path d="M110 300 A90 90 0 0 1 290 300" stroke-width="1.5"/>
   <path d="M80 300 A120 120 0 0 1 320 300" opacity=".45"/>
-  <path d="M50 300 A150 150 0 0 1 350 300" opacity=".25"/>
-  ${lines}
+  <path d="M50 300 A150 150 0 0 1 350 300" opacity=".25"/></g>
+  <g class="horizon">${lines}</g>
 </svg>`;
 }
 
@@ -182,13 +182,13 @@ export function continentArt() {
     const y = 30 + t * 440;
     pts.push([x, y]);
   }
-  const dots = pts.map(([x, y], i) => `<circle cx="${r1(x)}" cy="${r1(y)}" r="${i % 5 === 0 ? 4 : 2.2}" fill="currentColor" stroke="none" opacity="${i % 5 === 0 ? 1 : 0.6}"/>`).join("");
+  const dots = pts.map(([x, y], i) => `<circle cx="${r1(x)}" cy="${r1(y)}" r="${i % 5 === 0 ? 4 : 2.2}" fill="currentColor" stroke="none" fill-opacity="${i % 5 === 0 ? 1 : 0.6}"/>`).join("");
   const echo = pts.map(([x, y]) => [x + 26, y + 8]);
   return `<svg class="art" viewBox="0 0 400 500" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round">
-  <path d="${smooth(pts)}" stroke-width="1.3"/>
-  <path d="${smooth(echo)}" opacity=".35"/>
-  <path d="${smooth(pts.map(([x, y]) => [x - 22, y - 6]))}" opacity=".25"/>
-  ${dots}
+  <path class="current" d="${smooth(pts)}" stroke-width="1.3"/>
+  <path class="current current--echo" d="${smooth(echo)}" opacity=".35"/>
+  <path class="current current--echo" d="${smooth(pts.map(([x, y]) => [x - 22, y - 6]))}" opacity=".25"/>
+  <g class="points">${dots}</g>
 </svg>`;
 }
 
@@ -202,9 +202,9 @@ export function waterArt(seed = 11) {
     const ph = rand() * 6;
     let d = `M-10 ${y}`;
     for (let x = 0; x <= 420; x += 30) d += ` L${x} ${r1(y + Math.sin(x / 48 + ph + i * 0.3) * amp)}`;
-    lines.push(`<path d="${d}" opacity="${r1(0.25 + (i % 4) * 0.18)}"/>`);
+    lines.push(`<path class="wave" d="${d}" opacity="${r1(0.25 + (i % 4) * 0.18)}"/>`);
   }
-  return `<svg class="art" viewBox="0 0 400 500" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round">${lines.join("")}<circle cx="290" cy="120" r="40" fill="var(--art-sun)" stroke="none" opacity=".9"/></svg>`;
+  return `<svg class="art" viewBox="0 0 400 500" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"><g class="waves">${lines.join("")}</g><circle class="glow" cx="290" cy="120" r="40" fill="var(--art-sun)" stroke="none" opacity=".9"/></svg>`;
 }
 
 // Interface icons (stroke, 24 grid)

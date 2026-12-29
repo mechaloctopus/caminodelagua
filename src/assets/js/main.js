@@ -90,6 +90,15 @@ function initReveal() {
   });
 }
 
+/* Pause drawing animations while they are off screen ----------------------------------------- */
+function initArt() {
+  if (reduceMotion.matches || !("IntersectionObserver" in window)) return;
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) e.target.classList.toggle("is-offscreen", !e.isIntersecting);
+  }, { rootMargin: "120px 0px" });
+  document.querySelectorAll("svg.art").forEach((svg) => io.observe(svg));
+}
+
 /* Move gatherings that ended since the last build out of "upcoming" ------------------------ */
 function initEvents() {
   const list = document.querySelector("[data-upcoming]");
@@ -106,6 +115,7 @@ initTheme();
 initMenu();
 initHeader();
 initReveal();
+initArt();
 initEvents();
 
 if (document.querySelector("[data-slideshow]")) import("./gallery.js").then((m) => m.initGallery());

@@ -391,6 +391,49 @@
   .art .sun-ring:nth-of-type(3) { animation-delay: -6s; }
 }
 @keyframes flow { to { stroke-dashoffset: -296; } }
+/* Quiet motion in the section drawings (each its own, all slow) */
+@media (prefers-reduced-motion: no-preference) {
+  /* Water: lines drift like a slow current; the sun breathes */
+  .art .wave { animation: drift 11s var(--ease-water) infinite alternate; }
+  .art .wave:nth-child(2n) { animation-duration: 15s; animation-delay: -4s; }
+  .art .wave:nth-child(3n) { animation-duration: 19s; animation-delay: -9s; }
+  .art .glow { animation: breathe-soft 8s var(--ease-water) infinite alternate; transform-origin: center; transform-box: fill-box; }
+  /* Eagle and condor: paths flow toward the meeting point; circles pulse; birds glide */
+  .art .trail { stroke-dasharray: 3 9; animation: flow-in 6s linear infinite; }
+  .art .trail:nth-child(3n) { animation-duration: 8s; }
+  .art .pulse { animation: pulse 7s var(--ease-water) infinite alternate; transform-origin: center; transform-box: fill-box; }
+  .art .pulse:nth-of-type(2) { animation-delay: -2.3s; }
+  .art .pulse:nth-of-type(3) { animation-delay: -4.6s; }
+  .art .wing--north { animation: glide-se 14s var(--ease-water) infinite alternate; }
+  .art .wing--south { animation: glide-nw 14s var(--ease-water) infinite alternate; }
+  /* Five suns: the cycles turn, alternating direction */
+  .art .turn { animation: turn 90s linear infinite; transform-origin: 200px 250px; }
+  .art .turn:nth-child(2n) { animation-direction: reverse; animation-duration: 120s; }
+  .art .rays { animation: turn 240s linear infinite; transform-origin: 200px 250px; }
+  /* Dawn: the sun rises a little and settles; the horizon shimmers */
+  .art .rise { animation: rise 12s var(--ease-water) infinite alternate; transform-origin: 200px 300px; }
+  .art .horizon path { animation: shimmer 6s var(--ease-water) infinite alternate; }
+  .art .horizon path:nth-child(2n) { animation-delay: -2s; }
+  .art .horizon path:nth-child(3n) { animation-delay: -4s; }
+  /* Abya Yala: the line flows north to south; points light in turn */
+  .art .current { stroke-dasharray: 26 8; animation: flow 14s linear infinite; }
+  .art .current--echo { animation-duration: 20s; }
+  .art .points circle { animation: shimmer 5s var(--ease-water) infinite alternate; }
+  .art .points circle:nth-child(3n) { animation-delay: -1.6s; }
+  .art .points circle:nth-child(3n+1) { animation-delay: -3.3s; }
+  /* Paused while off screen (set by main.js) to save battery */
+  .art.is-offscreen, .art.is-offscreen * { animation-play-state: paused; }
+}
+@keyframes drift { from { transform: translateX(-6px); } to { transform: translateX(6px); } }
+@keyframes breathe-soft { from { transform: scale(0.96); } to { transform: scale(1.04); } }
+@keyframes flow-in { to { stroke-dashoffset: -120; } }
+@keyframes glide-se { from { transform: translate(0, 0); } to { transform: translate(14px, 8px); } }
+@keyframes glide-nw { from { transform: translate(0, 0); } to { transform: translate(-14px, -8px); } }
+@keyframes turn { to { transform: rotate(360deg); } }
+@keyframes rise { from { transform: scale(0.95); } to { transform: scale(1.05); } }
+@keyframes shimmer { from { opacity: 0.4; } to { opacity: 1; } }
+@keyframes pulse { from { transform: scale(0.97); opacity: 0.55; } to { transform: scale(1.03); opacity: 1; } }
+
 @keyframes glide { from { transform: translate(0, 0); } to { transform: translate(-36px, 10px); } }
 @keyframes breathe { from { transform: scale(0.985); opacity: 0.25; } to { transform: scale(1.02); opacity: 0.55; } }
 
